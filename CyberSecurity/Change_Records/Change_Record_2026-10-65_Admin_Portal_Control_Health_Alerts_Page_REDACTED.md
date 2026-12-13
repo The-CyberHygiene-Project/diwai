@@ -55,7 +55,7 @@ To remove the tab only: restore each `<name>.bak-20261104-tab` over `index.html`
 5. **`fapolicyd` and new PHP files.** The trust database has no entry for the portal files, yet Apache ran the new `alerts.php`. Why `fapolicyd` allows Apache to run PHP here was not determined. No trust change was made. If a later change (for example a content change under trust) blocks it, the page shows "Could not load alerts".
 6. **Unit tests run on the Mac, not on the VM.** `fapolicyd` stops an interactive user running PHP files on the VM (PHP 8.2); the tests ran on the Mac (PHP 8.3). The deployed code ran under the VM's PHP 8.2 only through Apache, which loaded the page.
 7. **Phone-width layout** has not been checked on a real phone.
-8. **Leftovers on the VM, not yet cleaned:** `~/alerts-preflight` (contains an old credential line copied from a backup configuration file), `~/alerts-build/tests/run.php`, and the preflight scripts. Owner decision pending on deleting them.
+8. **Leftovers on the VM, not yet cleaned:** `~/alerts-preflight` (contains a line with an old LDAP bind password copied from a backup configuration file), `~/alerts-build/tests/run.php`, and the preflight scripts. Owner decision pending on deleting them.
 
 ## 6. Verification
 

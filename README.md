@@ -18,9 +18,10 @@ Public, redacted documentation for the **[DOMAIN.ORG] SecureMac Reference System
 | `Policies/`, `Procedures/` | The system's policies and procedures |
 | `Training/`, `Assessments/` | Training material and earlier assessments |
 
-## Status (2026-10-04)
+## Status (2026-12-13)
 
-- **System Security Plan** v2.18 (amendment 17), **POA&M** v1.32, **SBOM** v3.11.
+- **System Security Plan** v2.18 (amendment 93), **POA&M** v1.32 (amendment 20), **SBOM** v3.18.
+- **NIST SP 800-171 Rev 2 self-assessment:** 105 of 110 requirements met; weighted SPRS score 101 of 110.
 - **Local AI, fully offline-capable:**
   - LM Studio is the single model server;
   - an offline, read-only document library for the AI;

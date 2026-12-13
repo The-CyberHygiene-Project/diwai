@@ -5,8 +5,8 @@
 **System:** [DOMAIN.ORG] SecureMac Reference System  
 **Organization:** [DOMAIN.ORG] (Do It With AI)  
 **Classification:** Controlled Unclassified Information (CUI)  
-**Version:** 3.14  
-**Date Generated:** 2026-10-09  
+**Version:** 3.18  
+**Date Generated:** 2026-10-29  
 **Scope:** 2 systems (1 combined firewall/DC/mail/SIEM/AI/Nextcloud server-host + 1 Rocky Linux service VM)  
 **Architectures:** ARM64 (Apple Silicon — both systems)  
 
@@ -75,6 +75,10 @@ This Software Bill of Materials (SBOM) provides a comprehensive inventory of all
 | 3.12 | 2026-10-04 | [SYSTEM-OWNER] | **Diagnosis loop v1 (DIWAI-CR-2026-10-09).** **Added:** `diwai-diagnose` (read-only; never sudo, never runs a repair). **Changed:** the VM control-health monitor also writes `/var/lib/diwai-control-health/latest.json`; the monitor is now listed (previously unrecorded). |
 | 3.13 | 2026-10-06 | [SYSTEM-OWNER] | **ONLYOFFICE Desktop Editors 9.4.0 added to the Mac host (DIWAI-CR-2026-10-10)** to open the Rev 3 measurement register (an .xlsx file); the host had no spreadsheet application. Automatic updates turned off. |
 | 3.14 | 2026-10-09 | [SYSTEM-OWNER] | **Mac host versions reconciled with the installed state (record accuracy; no component added or removed).** Read from the running host on 2026-10-09 (`sw_vers`, `brew list --versions`, `occ app:list`). **Corrected:** macOS Tahoe 26.4.1 (25E253) → **26.7 (25G229)** in the inventory table, the platform summary and the System 2 section; PHP 8.3.31 → **8.3.33**; libfido2 1.16.0_2 → **1.17.0**; Homebrew OpenSSH 10.3p1 → **10.5p1**; `twofactor_totp` "(bundled)" → **14.0.0 (bundled)**. **Checked and unchanged:** nginx 1.31.0, redis 8.8.0, Nextcloud 32.0.11.1, groupfolders 20.1.14, richdocuments 9.1.0, LM Studio 0.4.25+1 with its two selected engines, Open WebUI 0.11.4, Python 3.12.15 and the 13 pinned library packages, Ghostscript 10.08.0, Tesseract 5.5.3, Aider 0.86.2, ONLYOFFICE 9.4.0. |
+| 3.15 | 2026-10-18 | [SYSTEM-OWNER] | **Mac Studio tools brought over; library split into three; Time Machine drive replaced (`DIWAI-CR-2026-10-13`, `DIWAI-CR-2026-10-14`).** **Added:** Contract Library (`~/rag-library`, chromadb 1.5.2, mcp 1.26.0, fastapi 0.141.1, uvicorn 0.41.0, pymupdf 1.28.2, pypdf 6.7.5, pdfplumber 0.11.10; 107 packages; 145,684 chunks); RFPShred (openpyxl 3.1.5, pymupdf 1.28.2; Tesseract language data `eng`, `osd`); `contract-tools` and `contract-tools-mcp` (mcp 1.26.0, 48 packages); LM Studio tool servers `contract-rag`, `contract-tools`, `diwai-compliance`; **Compliance library** (118 documents, 8,403 chunks; manager 127.0.0.1:8768, search server 127.0.0.1:8769, LaunchAgent `org.diwai.rag-mcp-compliance`); `/Applications/Contract Library.app` and `DIWAI Compliance Library.app`; model `google/gemma-4-26b-a4b-qat` (**previously unrecorded**, 15.6 GB, weights identical to the Mac Studio copy). **Removed:** `openai/gpt-oss-20b` (11 GB, barred). **Changed:** Sysadmin library now 239 documents, 5,112 chunks (87 added today; 95 moved to Compliance); each upload page now carries its library's name; Time Machine destination replaced (new volume UUIDs and USB guard allowlist, FileVault, first backup 2026-10-18 10:47). **Not changed:** LM Studio stays 0.4.25+1 (the drive offered 0.4.26+4). Python 3.12.15 (Homebrew) is the interpreter for all three new environments. |
+| 3.16 | 2026-10-19 | [SYSTEM-OWNER] | **Library apps renamed; sysadmin library sorted; system records and NIST mapping loaded; requirement lookup tool; XLSX and OCR readers (`DIWAI-CR-2026-10-16`).** **Added:** `openpyxl` 3.1.5 and `et_xmlfile` 2.0.0 (pip, in both library environments); `extra_readers.py` (XLSX reader and OCR of text-less PDFs through the existing Ghostscript and Tesseract; identical copies in `~/diwai-rag` and `~/rag-library`); `requirements.py` with `reference/requirements_r2_r3.json` (the `requirement_lookup` tool, compliance profile only). **Changed:** `/Applications/DIWAI Library.app` is now `DIWAI Sysadmin Library.app` (new icons for the sysadmin and Compliance apps); sysadmin library 239 documents / 5,112 chunks → 212 / 4,571 (24 CyberInABox documents moved out un-indexed, 3 removed); Compliance library 118 / 8,403 → 175 / 9,644 (57 system records and the NIST Rev 2 to Rev 3 mapping added); Ghostscript and Tesseract are now used by the libraries' ingest (previously fallback / manual). **Not changed:** every other component and version. |
+| 3.17 | 2026-10-22 | [SYSTEM-OWNER] | **ONLYOFFICE Desktop Editors 9.4.0 → 10.0.0; local-only AI connection to LM Studio; one firewall rule (`DIWAI-CR-2026-10-19`, Parts A and B).** **Changed:** ONLYOFFICE 10.0.0 (Homebrew cask `onlyoffice`, `ONLYOFFICE-arm.dmg`, same signing Team `2WH24U26GJ`); its bundled AI plugin (marketplace "AI", v3.2.99) is configured with one provider, LM Studio at `http://127.0.0.1:1234/v1` (no key), model `google/gemma-4-26b-a4b-qat`. LM Studio server settings: **CORS enabled** (needed by the editor), **"Allow per-request MCPs" switched off**, still bound to 127.0.0.1 only. `/etc/pf_diwai.conf`: one table and one rule blocking encrypted DNS (ports 443 and 853) to public resolvers 1.1.1.1, 1.0.0.1, 162.159.61.3, 172.64.41.3, 104.16.248.249, 104.16.249.249, 8.8.8.8, 8.8.4.4 (backup `/etc/pf_diwai.conf.bak-20261022`). **Not installed, by decision:** the vendor's "AI Tools (beta)" add-on (command execution, MCP, web search) is tested first on a separate non-admin account (CR Part C, not started). **Observed, recorded:** the app contacts the vendor's template servers and CDN (CDN77) and, when the Plugin Manager is open, GitHub's content servers; its web engine uses its own encrypted DNS, now blocked. **No CUI document has been used with the AI.** Backups: `~/diwai/backups/20261022-onlyoffice-940`. |
+| 3.18 | 2026-10-29 | [SYSTEM-OWNER] | **Read-only file-system tool for the local AI (`DIWAI-CR-2026-10-64`).** **Added:** `diwai-files` MCP server (`~/diwai-rag/fs_mcp_server.py`, project code, no new third-party package; uses the same MCP library as `diwai-rag`), registered in LM Studio over stdio (`~/.lmstudio/mcp.json`). Tools `list_directory`, `read_file`, `find_files`, `search_text`; no tool writes, renames, deletes or runs anything. Reads confined to `~/diwai`, the Compliance group folder and `~/diwai-repo`; secret-named files, key material and binaries refused; every call logged to `~/diwai-rag/logs/fs-mcp-access.log`. Owner approved 2026-10-29. |
 
 ---
 
@@ -238,7 +242,7 @@ This Software Bill of Materials (SBOM) provides a comprehensive inventory of all
 
 | Volume | Device | Capacity / used | Encryption | Role |
 |:---|:---|:---|:---|:---|
-| `SecureMac` | USB SATA SSD, APFS (case-sensitive) | 499.9 GB / 395.5 GB | **FileVault** | Time Machine destination |
+| `SecureMac` | USB SSD, APFS (case-sensitive); **replacement drive 2026-10-18** (`DIWAI-CR-2026-10-14`) | 499.9 GB / 247.4 GB | **FileVault** | Time Machine destination; USBGuard partition UUID `[HW-UUID-REDACTED]` (the failed drive's `[HW-UUID-REDACTED]` removed) |
 | `CyberHygiene Project` | USB SATA SSD, APFS | 249.8 GB / 2.3 GB | **FileVault — encrypted 2026-09-15**, `DIWAI-CR-2026-09-09` C125 | Historical reference / publish-transfer volume; USBGuard UUID `[HW-UUID-REDACTED]` |
 
 **Total Packages:** macOS native  
@@ -281,6 +285,7 @@ This Software Bill of Materials (SBOM) provides a comprehensive inventory of all
 | **usb-guard-monitor** | `/usr/local/sbin/usb-guard-monitor` | LaunchDaemon polling monitor |
 | **org.diwai.usb-guard** | `/Library/LaunchDaemons/` | LaunchDaemon (runs at boot) |
 
+**Allowlist (3 partition/volume UUIDs):** the Time Machine drive `[HW-UUID-REDACTED]` (replaced 2026-10-18), and the `CyberHygiene Project` drive (`[HW-UUID-REDACTED]` container, `[HW-UUID-REDACTED]` volume). Updated in `usb-guard`, `usb-guard-monitor` and `mount-tm-drive.sh`.  
 **State file:** `/var/lib/usb-guard/mode` (`on`/`off`)  
 **Audit log:** `/var/log/usb-guard.log`
 
@@ -306,17 +311,18 @@ This Software Bill of Materials (SBOM) provides a comprehensive inventory of all
 
 | Component | Version | Purpose |
 |-----------|---------|---------|
-| **LM Studio** | 0.4.25+1 | **Single model runtime.** Headless service (`LM Studio --run-as-service`), OpenAI- and Anthropic-compatible API on **127.0.0.1:1234** only. Element Labs Inc, notarized (`D65G88RHWN`) |
+| **LM Studio** | 0.4.25+1 | **Single model runtime.** Headless service (`LM Studio --run-as-service`), OpenAI- and Anthropic-compatible API on **127.0.0.1:1234** only. Element Labs Inc, notarized (`D65G88RHWN`). **Server settings 2026-10-22:** CORS enabled (for the ONLYOFFICE editor), "Allow per-request MCPs" off, "Serve on Local Network" off, authentication off |
 | ↳ mlx-llm engine | 1.11.0 | Serves MLX (safetensors) models |
 | ↳ llama.cpp engine | 2.51.0 | Serves GGUF models, incl. embeddings |
 | **Open WebUI** | 0.11.4 | Chat UI (port 3000, loopback), reverse-proxied via nginx to `https://ai.[DOMAIN.ORG]`; chat and RAG embeddings both use LM Studio |
 
-**LM Studio models** (observed 2026-10-03, `lms ls --json`):
+**LM Studio models** (observed 2026-10-03; re-read with `lms ls --json` 2026-10-18 — see the 3.15 row for the changes):
 
 | Model | Variant | Size | Licence | Role |
 |-------|---------|------|---------|------|
 | `mistralai/devstral-small-2-2512` | MLX 4-bit | 15.1 GB | Apache 2.0 | Primary. Drift checks, Open WebUI assistants, offline Claude Code |
-| `openai/gpt-oss-20b` | MXFP4 | 12.1 GB | Apache 2.0 | Fast alternative. **Not for drift checks**: obeyed an injected instruction in 3 of 3 test runs |
+| `google/gemma-4-26b-a4b-qat` | MLX 4-bit QAT (`lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit`) | 15.6 GB | Apache 2.0 (as recorded for the Gemma 4 E4B row) | Larger Gemma. Present in LM Studio; **previously unrecorded** (found 2026-10-18); weights byte-identical to the Mac Studio copy. Not the default for any check |
+| ~~`openai/gpt-oss-20b`~~ | — | — | — | **Removed 2026-10-18 (`DIWAI-CR-2026-10-13`).** Barred from checks (obeyed an injected instruction in 3 of 3 test runs); files deleted, nothing depends on it |
 | `text-embedding-nomic-embed-text-v1.5@f16` | GGUF f16 | 0.27 GB | Apache 2.0 | Open WebUI RAG embeddings (identical vectors to the former Ollama build) |
 | `text-embedding-nomic-embed-text-v1.5@q4_k_m` | GGUF Q4_K_M | 0.08 GB | Apache 2.0 | Bundled with LM Studio; not used (cosine 0.93 vs f16) |
 | `google/gemma-4-e4b` | MLX 4-bit (`lmstudio-community/gemma-4-E4B-it-MLX-4bit`) | 6.9 GB | Apache 2.0 | Small fallback model (added 2026-10-03, CR-2026-10-02). The library prefers Devstral |
@@ -333,7 +339,8 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 | Component | Version | Purpose |
 |-----------|---------|---------|
 | **diwai-rag MCP server** | project (git `main`) | Tools `search_documents`, `search_identifiers`, `list_documents`. LM Studio via stdio (`~/.lmstudio/mcp.json`); Open WebUI via streamable HTTP on **127.0.0.1:8767** (LaunchAgent `org.diwai.rag-mcp`, KeepAlive). DNS-rebinding protection on |
-| **Browser manager** | project | Add/remove documents by drag and drop; **127.0.0.1:8766**; started on demand by `/Applications/DIWAI Library.app`, stops on Quit. Single writer thread |
+| **diwai-files MCP server** | project (`~/diwai-rag/fs_mcp_server.py`) | **Read-only** file access for the local AI: `list_directory`, `read_file`, `find_files`, `search_text`. LM Studio via stdio only (no network listener). Roots: `~/diwai`, the Compliance group folder, `~/diwai-repo`; secret-named files, private-key and authenticator material and binaries refused; access log `~/diwai-rag/logs/fs-mcp-access.log` (tool and path, no file text) |
+| **Browser manager** | project | Add/remove documents by drag and drop; **127.0.0.1:8766**; started on demand by `/Applications/DIWAI Sysadmin Library.app`, stops on Quit. Single writer thread |
 | **Recovery tool** `rebuild_index.py` | project | Rebuilds the vector index from `chroma.sqlite3` into a fresh store; non-destructive |
 | **Python** (Homebrew `python@3.12`) | 3.12.15 | Project environment `~/diwai-rag/venv` |
 | ↳ chromadb | 1.5.9 | Vector store (`~/diwai-rag/data/chroma_db`, collection `diwai_sysadmin`, cosine) |
@@ -341,11 +348,13 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 | ↳ mcp | 2.3.0 | MCP server SDK |
 | ↳ pypdf / python-docx / python-pptx / lxml | 6.19.0 / 1.2.0 / 1.0.2 / 6.1.3 | Document readers |
 | ↳ requests / httpx / pytest | 2.34.2 / 0.28.1 / 9.1.1 | LM Studio calls; tests |
+| ↳ openpyxl / et_xmlfile | 3.1.5 / 2.0.0 | Spreadsheet (XLSX) reader at ingest (added 2026-10-19, `DIWAI-CR-2026-10-16`) |
+| ↳ `extra_readers.py`, `requirements.py` | project | XLSX and OCR readers (also in `~/rag-library`); NIST Rev 2 to Rev 3 lookup tool (compliance profile). Lookup data `reference/requirements_r2_r3.json` is built from NIST's spreadsheet and OSCAL catalog, whose sha256 it records |
 | **HTMX** (vendored) | 2.0.4 | Browser-manager pages; served locally, sha256 `e209dda5…8fb447` |
-| **Ghostscript** (Homebrew) | 10.08.0 | PDF text fallback (no automatic OCR) |
-| **Tesseract** (Homebrew) | 5.5.3 | Manual OCR of scanned PDFs only (previously unrecorded) |
+| **Ghostscript** (Homebrew) | 10.08.0 | PDF text fallback; draws the pages of a scanned PDF for OCR at ingest (`extra_readers.py`) |
+| **Tesseract** (Homebrew) | 5.5.3 | OCR of PDFs with no text layer at ingest (English data only: `eng`, `osd`); output labelled machine-read, scans refused if too long, empty or low confidence |
 
-**Embeddings:** LM Studio `text-embedding-nomic-embed-text-v1.5@f16` with `search_document:`/`search_query:` task labels. **Content (2026-10-03):** 49 documents, 1,520 chunks — RB-00…RB-18, 13 draft runbook cards, 10 vendor pages with provenance records, and 7 owner-added references.
+**Embeddings:** LM Studio `text-embedding-nomic-embed-text-v1.5@f16` with `search_document:`/`search_query:` task labels. **Content (2026-10-18):** Sysadmin library 212 documents, 4,571 chunks (runbooks, runbook cards, vendor and man-page guides, identity-server references; 24 CyberInABox documents moved out un-indexed on 2026-10-19); see the Compliance and Contract libraries below.
 
 **Retired 2026-10-03 (installed, not running; removal is a later change):** Ollama 0.34.4 (`org.diwai.ollama.plist.disabled`; binary on disk, **models removed 2026-10-03**, DIWAI-CR-2026-10-05), mlx-lm 0.31.2 + Magistral-Small-2509 (`org.diwai.magistral.plist.disabled`), LiteLLM 1.97.0 (`~/diwai/litellm-venv`, not started).
 
@@ -379,7 +388,7 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 | **Aider 0.86.2** (pipx 1.11.1, Python 3.11) | AI pair-programming CLI on the build side: drafts runbooks, repairs and tests; never edits a live configuration file itself; may run an ISSO-approved repair after a typed yes (decision 13, option B). Started through **`aider-leashed`** (`~/diwai/aider-leash/`, git-tracked; linked as `~/.local/bin/aider-leashed`), which refuses project-level Aider settings and flags that skip a person, and turns automatic test/lint commands off. It edits only the files a person adds to the chat; a person reviews every edit; a shell command runs only after a typed yes. Context file `~/diwai/aider-system-context.md` (updated 2026-10-03). Model: Devstral via LM Studio 127.0.0.1:1234 (repointed from Ollama 2026-10-03); offline settings (no update check, no analytics, no model-price download); temperature 0.15. Previously unrecorded |
 | **diwai-repair 1.0** (repair library; `/usr/local/lib/diwai-repair`, root-owned; `/usr/local/bin/diwai-repair`) | Runs only ISSO-approved repairs (check, back up, one change, verify, undo). Python standard library under `/usr/bin/python3` 3.9.6; approvals = YubiKey FIDO2 assertions (`fido2-assert`, PIN + touch; libfido2 1.17.0, Homebrew) checked with `/usr/bin/openssl` (LibreSSL 3.3.6). Run records `/var/db/diwai-repair/runs` (root, 700). Source `~/diwai-rag` (git). v1 repairs: `owui-cors-any-origin`, `wazuh-ruleset-missing` (DIWAI-CR-2026-10-07) |
 | **diwai-diagnose 1.0** (`~/diwai-rag/bin/diwai-diagnose`, venv Python; source `~/diwai-rag`, git) | Read-only diagnosis: reads the VM monitor report over the owner's SSH session, runs 9 Mac checks, maps failed checks to runbook cards by fixed rules, asks Devstral (LM Studio 127.0.0.1:1234) to explain and to pick only from approved repairs built for each finding, prints decision forms, keeps case records in `~/diwai-rag/cases/`. Never sudo; never runs a repair (DIWAI-CR-2026-10-09) |
-| **ONLYOFFICE Desktop Editors 9.4.0** (`/Applications/ONLYOFFICE.app`, Homebrew cask `onlyoffice`, Apple Silicon build) | Opens and edits spreadsheets and documents locally; installed 2026-10-06 to read the Rev 3 measurement register. Vendor: Ascensio System SIA; Developer ID signed (Team `2WH24U26GJ`), notarized by Apple, signature verified after install. Download: ONLYOFFICE's own GitHub release v9.4.0 (`ONLYOFFICE-arm.dmg`, 542,306,356 bytes, SHA-256 `e965be2222609add6b5a70baa2a8cdb599402491fb2925825d9039dcb154beb4`, pinned and checked by Homebrew). **Automatic updates disabled** (`SUEnableAutomaticChecks` and `SUAutomaticallyUpdate` = 0 in `asc.onlyoffice.ONLYOFFICE`); updates only through the change process. License: open source (AGPL-3.0, per the vendor). The app has an "AI" menu for outside AI services: **not configured and not to be used on this host** |
+| **ONLYOFFICE Desktop Editors 10.0.0** (`/Applications/ONLYOFFICE.app`, Homebrew cask `onlyoffice`, Apple Silicon build) | Opens and edits spreadsheets and documents locally; installed 2026-10-06 (9.4.0) to read the Rev 3 measurement register; **upgraded to 10.0.0 on 2026-10-22** (`DIWAI-CR-2026-10-19`; the vendor reports many security fixes, no per-CVE list found). Vendor: Ascensio System SIA; Developer ID signed (Team `2WH24U26GJ`, unchanged), notarized by Apple. Download: ONLYOFFICE's GitHub release v10.0.0 (`ONLYOFFICE-arm.dmg`, SHA-256 `9095cc8c46f1206237d690c7e146fada0d72dbf7f40c035cd5fd218b680c2deb`, pinned and checked by Homebrew). **Automatic updates disabled** (`SUEnableAutomaticChecks` and `SUAutomaticallyUpdate` = 0 in `asc.onlyoffice.ONLYOFFICE`, rechecked after the upgrade); updates only through the change process. License: open source (AGPL-3.0, per the vendor). **AI:** the bundled AI plugin (v3.2.99) is **configured for the local LM Studio server only** (loopback, no key). The vendor's separate **"AI Tools (beta)" add-on is NOT installed** and is not to be installed on the owner's account until the Part C trial passes (CR-2026-10-19); its MCP and web-search features stay off. Cloud AI providers are not to be configured. **Network behaviour recorded 2026-10-22:** template gallery and start-up fetches from the vendor's servers (`onlyoffice.com`, CDN77), plugin catalogue from GitHub when the Plugin Manager is opened, and encrypted-DNS attempts to Cloudflare and Google, which the Mac firewall now refuses. |
 
 ---
 
@@ -429,6 +438,29 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 
 ---
 
+#### Compliance Library (offline RAG) — `DIWAI-CR-2026-10-13`
+
+Same code and read-only design as the Sysadmin library (`~/diwai-rag`, profile `compliance`); separate index and collection so that standards and policies are not mixed with system-administration guides.
+
+| Component | Detail |
+|-----------|--------|
+| **Index** | `~/diwai-rag/data/chroma_db_compliance`, collection `diwai_compliance` — 175 documents, 9,644 chunks (NIST SP 800-171/171A/53 and related publications, CMMC and DoD guidance, the policies, executive reports; since 2026-10-19 also diwai's own SSP v2.18, POA&M v1.32, SBOM and change records, and NIST's Rev 2 to Rev 3 mapping; the 800-171A self-assessment is deliberately not loaded) |
+| **Search server** | MCP, streamable HTTP, **127.0.0.1:8769**, LaunchAgent `org.diwai.rag-mcp-compliance`; LM Studio via stdio as `diwai-compliance` (`RAG_PROFILE=compliance`) |
+| **Manager** | `/Applications/DIWAI Compliance Library.app`, **127.0.0.1:8768**, on demand; purple banner and purple icon, "ADDS TO: COMPLIANCE LIBRARY" |
+| **Source folder** | `~/diwai-rag/documents-compliance` |
+
+#### Contract Library, RFPShred and contract tools (from the Mac Studio) — `DIWAI-CR-2026-10-13`
+
+Carried here on 2026-10-18 from a transfer drive; every file checked against the drive's manifest (62,431 of 62,431 match). All environments are Python 3.12.15 (Homebrew), built offline from the drive's wheels.
+
+| Component | Detail |
+|-----------|--------|
+| **Contract Library** `~/rag-library` | contracting profile only; Chroma `data/chroma_db`, collection `rag_library`, 145,684 chunks; embeddings **`text-embedding-nomic-embed-text-v1.5@q4_k_m`** (pinned; the unsuffixed name resolves to f16 on this host). Manager **127.0.0.1:8765** via `/Applications/Contract Library.app`; LM Studio tool server `contract-rag` (stdio). OCR and XLSX readers added 2026-10-19 (`extra_readers.py`; the earlier no-OCR design was reversed at the owner's direction). Packages: openpyxl 3.1.5, et_xmlfile 2.0.0, chromadb 1.5.2, mcp 1.26.0, fastapi 0.141.1, uvicorn 0.41.0, Jinja2 3.1.6, pymupdf 1.28.2, pypdf 6.7.5, pdfplumber 0.11.10, python-docx 1.2.0, numpy 2.4.2, httpx 0.28.1, requests 2.32.5 |
+| **RFPShred** `~/RFPShred` | Solicitation shredder: clause pass, amendments, tables. openpyxl 3.1.5, pymupdf 1.28.2; OCR data `eng`, `osd` in `~/RFPShred/tessdata`. Tests 94 passed, 1 skipped |
+| **contract-tools-mcp** `~/contract-tools-mcp`, **contract-tools** `~/contract-tools` | LM Studio tool server `contract-tools` (CUI confirm-and-mark, marking scan, second opinion); mcp 1.26.0, pypdf 6.21.1, python-docx 1.2.0, lxml 6.1.3, requests 2.34.2, uvicorn 0.54.0. Tests 17 passed. **LM Studio tool-call confirmation must stay on; never add this server to "don't ask"** |
+| **Local changes to the drive's code** | embedding pin and `APP_NAME` in `config.py`; banner and drop-label in `base.html`/`add.html`; one test updated. Originals kept as `*.drive-original` |
+
+
 ## BACKUP & RECOVERY
 
 | Asset | Backup Method | Location | Date |
@@ -438,7 +470,7 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 | Config files | File copy | DataStore NAS: `/Cyberinabox/Secure_Mac/` | 2026-04-10 |
 | Nextcloud data dir | FileVault (at-rest only) | `/opt/local/nextcloud/data` (Mac mini, local disk) | — |
 | Nextcloud data dir | NAS backup | **Not yet configured** — open item, NAS backup gap | — |
-| **Mac host (full system)** | **Time Machine** | **`SecureMac` — USB-attached APFS, FileVault-encrypted, 395.5 GB of 499.9 GB used** | **2026-09-15 16:50** |
+| **Mac host (full system)** | **Time Machine** | **`SecureMac` (replacement drive, `DIWAI-CR-2026-10-14`) — USB-attached APFS case-sensitive, FileVault-encrypted, 499.9 GB; first backup 229 GB** | **2026-10-18 10:47** |
 | Mac bootable clone | SuperDuper! | Deferred (Tahoe beta bug) | — |
 
 > **Added 2026-09-15 (`DIWAI-CR-2026-09-09` C127).** Time Machine was **absent from
@@ -519,15 +551,15 @@ Local library the models search offline (`~/diwai-rag`, local git, no remote). *
 | LM Studio | Proprietary (Element Labs terms; no-cost) | Model runtime |
 | MLX / mlx-llm, llama.cpp | MIT | Inference engines bundled with LM Studio |
 | Ollama, LiteLLM (retired, on disk) | MIT | Former runtime / shim |
-| Devstral, gpt-oss, nomic-embed-text, Gemma 4 E4B (LM Studio); Gemma 4, Mistral 7B (retired; Ollama copies removed 2026-10-03) (model weights) | Apache 2.0 | Local LLM / embedding models (verified `ollama show --license`) |
+| Devstral, nomic-embed-text, Gemma 4 E4B and Gemma 4 26B (LM Studio); gpt-oss (removed 2026-10-18); Gemma 4, Mistral 7B (retired; Ollama copies removed 2026-10-03) (model weights) | Apache 2.0 | Local LLM / embedding models (verified `ollama show --license`) |
 | Aider | Apache 2.0 | AI pair-programming CLI |
 | chromadb | Apache 2.0 | Vector store (DIWAI library) |
-| FastAPI, mcp, python-docx, python-pptx, pytest, pipx | MIT | DIWAI library components; pipx installer |
+| FastAPI, mcp, python-docx, python-pptx, openpyxl, et_xmlfile, pytest, pipx | MIT | DIWAI library components; pipx installer |
 | uvicorn, Jinja2, lxml, pypdf, httpx | BSD-3-Clause | DIWAI library components |
 | requests, python-multipart | Apache 2.0 | DIWAI library components |
 | HTMX 2.0.4 | 0BSD | Browser-manager pages (vendored) |
 | Ghostscript | AGPL-3.0-or-later | PDF text fallback (run as a separate program) |
-| Tesseract | Apache 2.0 | Manual OCR |
+| Tesseract | Apache 2.0 | OCR at library ingest |
 | Python 3.12 | PSF License | DIWAI library runtime |
 | macOS Tahoe | Proprietary Apple EULA | Included with hardware |
 
